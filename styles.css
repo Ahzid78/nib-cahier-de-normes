@@ -49,7 +49,7 @@ a { color: inherit; }
 
 /* Layout */
 .layout { max-width: 1480px; margin: 0 auto; display: grid; grid-template-columns: 260px 1fr; gap: 48px; padding: 64px clamp(16px, 4vw, 48px); }
-.toc { position: sticky; top: 96px; align-self: start; }
+.toc { position: sticky; top: 96px; align-self: start; min-width: 0; }
 .toc-title { font-weight: 700; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--gris); margin: 0 0 14px; }
 .toc ol { list-style: none; margin: 0; padding: 0; }
 .toc a { display: flex; gap: 12px; padding: 9px 12px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 15px; color: var(--noir); transition: background .15s; }
@@ -112,7 +112,8 @@ main { display: grid; gap: 40px; min-width: 0; }
   .toc { position: static; }
   .toc ol { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; }
   .toc li { flex: 0 0 auto; }
-  .toc-title, .toc-res { display: none; }
+  .toc-title, .toc .toc-res { display: none; }
+  .toc a { white-space: nowrap; }
   .topbar-title { display: none; }
   .viewer { padding: 56px 8px 64px; }
   .v-prev, .v-next { top: auto; bottom: 8px; transform: none; width: 40px; height: 40px; }
