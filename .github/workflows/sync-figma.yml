@@ -1,0 +1,54 @@
+name: Mettre à jour depuis Figma
+
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Forcer l'export même si Figma n'a pas changé"
+        type: boolean
+        default: false
+  schedule:
+    - cron: "0 2 * * *" # chaque nuit vers 3 h (heure de Paris), publie seulement si Figma a changé
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-figma
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: scripts/package-lock.json
+
+      - name: Installer les dépendances
+        run: npm ci
+        working-directory: scripts
+
+      - name: Exporter les pages Figma et refaire le PDF
+        id: sync
+        run: node sync-figma.mjs ${{ inputs.force && '--force' || '' }}
+        working-directory: scripts
+        env:
+          FIGMA_TOKEN: ${{ secrets.FIGMA_TOKEN }}
+
+      - name: Publier (commit + push → Vercel redéploie)
+        if: steps.sync.outputs.changed == 'true'
+        run: |
+          if git diff --quiet && git diff --cached --quiet && [ -z "$(git ls-files --others --exclude-standard)" ]; then
+            echo "Export identique à la version en ligne : rien à publier."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pages assets/NIB-cahier-de-normes.pdf .figma-version
+          git commit -m "Mise à jour depuis Figma ($(date -u +'%Y-%m-%d %H:%M') UTC)"
+          git push

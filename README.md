@@ -17,9 +17,18 @@ assets/      PDF, logos, favicon
 vercel.json  configuration Vercel (site statique)
 ```
 
-## Mettre à jour
-1. Modifier le fichier Figma, puis réexporter les pages modifiées en PNG 1920 × 1080 dans `pages/` (mêmes noms : `01.png` … `16.png`).
-2. `git commit` puis `git push` : Vercel redéploie automatiquement.
+## Mettre à jour depuis Figma (automatique)
+Le workflow **« Mettre à jour depuis Figma »** (`.github/workflows/sync-figma.yml`) exporte les 16 pages depuis Figma, régénère le PDF, puis pousse le résultat : Vercel redéploie le site dans la minute.
+
+- **À la demande** : onglet **Actions** du dépôt → *Mettre à jour depuis Figma* → **Run workflow**.
+- **Chaque nuit** (vers 3 h, heure de Paris) : il ne publie que si le fichier Figma a été modifié.
+- Prérequis : un secret GitHub `FIGMA_TOKEN` (jeton d'accès personnel Figma, lecture seule sur *File content*).
+
+Les pages exportées sont listées dans `scripts/figma-pages.json` (identifiants des frames, dans l'ordre). Si vous **ajoutez, supprimez ou réordonnez** des pages dans Figma, mettez à jour cette liste ainsi que le tableau `PAGES` de `app.js`. Une simple modification du contenu d'une page ne demande rien.
+
+En local : `cd scripts && npm ci && FIGMA_TOKEN=… node sync-figma.mjs` (`--force` pour exporter même sans changement, `--pdf-only` pour seulement refaire le PDF).
+
+Mise à jour manuelle : réexporter les pages en PNG 1920 × 1080 dans `pages/` (`01.png` … `16.png`), `node scripts/sync-figma.mjs --pdf-only`, puis `git commit` et `git push`.
 
 ## Lancer en local
 ```

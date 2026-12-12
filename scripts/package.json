@@ -1,0 +1,13 @@
+{
+  "name": "nib-figma-sync",
+  "private": true,
+  "type": "module",
+  "description": "Synchronise les pages du cahier de normes depuis Figma (PNG + PDF).",
+  "scripts": {
+    "sync": "node sync-figma.mjs",
+    "pdf": "node sync-figma.mjs --pdf-only"
+  },
+  "dependencies": {
+    "pdf-lib": "^1.17.1"
+  }
+}
