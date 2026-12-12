@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cahier de normes graphiques — Nova Inspection Bâtiment</title>
+<meta name="description" content="Cahier de normes graphiques de Nova Inspection Bâtiment (NIB) : logo, couleurs, typographie, éléments graphiques, imagerie et applications.">
+<meta property="og:title" content="Cahier de normes graphiques — Nova Inspection Bâtiment">
+<meta property="og:description" content="Le guide d’identité visuelle de NIB, version 1.0.">
+<meta property="og:image" content="/pages/01.png">
+<meta name="theme-color" content="#1E1E1C">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="topbar">
+  <a href="#top" class="brand" aria-label="Nova Inspection Bâtiment — accueil">
+    <img src="/assets/nib-logo.svg" alt="Nova Inspection Bâtiment" width="104" height="55">
+  </a>
+  <span class="topbar-title">Cahier de normes graphiques <em>v1.0</em></span>
+  <div class="topbar-actions">
+    <button class="btn btn-ghost" data-present="0" type="button">Mode présentation</button>
+    <a class="btn btn-orange" href="/assets/NIB-cahier-de-normes.pdf" download>Télécharger le PDF</a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <p class="kicker">Guide d’identité visuelle · Version 1.0 · Décembre 2026</p>
+    <h1>Cahier de normes<br>graphiques<span class="dot">.</span></h1>
+    <p class="lead">Les règles qui garantissent une image cohérente, professionnelle et rassurante de Nova Inspection Bâtiment, sur tous les supports, imprimés comme numériques.</p>
+    <div class="hero-cta">
+      <a class="btn btn-orange btn-lg" href="#contenu">Consulter le guide</a>
+      <button class="btn btn-outline btn-lg" data-present="0" type="button">Lancer la présentation</button>
+    </div>
+  </div>
+  <div class="hero-dot" aria-hidden="true"></div>
+</section>
+
+<div class="layout" id="contenu">
+  <nav class="toc" aria-label="Sommaire">
+    <p class="toc-title">Sommaire</p>
+    <ol id="toc-list"></ol>
+    <a class="toc-res" href="#ressources">Ressources &amp; téléchargements</a>
+  </nav>
+
+  <main id="pages"></main>
+</div>
+
+<section class="resources" id="ressources">
+  <div class="res-inner">
+    <p class="kicker">Ressources</p>
+    <h2>Téléchargements</h2>
+    <div class="res-grid">
+      <a class="res-card" href="/assets/NIB-cahier-de-normes.pdf" download>
+        <span class="res-tag">PDF</span><strong>Cahier de normes complet</strong><span>16 pages · format présentation</span>
+      </a>
+      <a class="res-card" href="/assets/nib-logo.svg" download>
+        <span class="res-tag">SVG</span><strong>Logo principal vectoriel</strong><span>Web et interfaces</span>
+      </a>
+      <a class="res-card" href="/assets/nib-logo.png" download>
+        <span class="res-tag">PNG</span><strong>Logo principal transparent</strong><span>Bureautique, présentations</span>
+      </a>
+    </div>
+
+    <h3>Couleurs principales <small>cliquer pour copier le code HEX</small></h3>
+    <div class="swatches">
+      <button class="swatch" style="--c:#EC6732" data-hex="#EC6732" type="button"><span class="chip"></span><strong>Orange Nova</strong><span>#EC6732 · RVB 236 103 50 · CMJN 0 70 83 0</span></button>
+      <button class="swatch" style="--c:#1E1E1C" data-hex="#1E1E1C" type="button"><span class="chip"></span><strong>Noir Fondation</strong><span>#1E1E1C · RVB 30 30 28 · CMJN 74 64 63 81</span></button>
+      <button class="swatch" style="--c:#706F6F" data-hex="#706F6F" type="button"><span class="chip"></span><strong>Gris Béton</strong><span>#706F6F · RVB 112 111 111 · CMJN 53 43 43 28</span></button>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>© 2026 Nova Inspection Bâtiment · Cahier de normes graphiques v1.0</p>
+  <p class="muted">novainspectionbat.ca · info@novainspect.ca · (+1) 613 690 6268</p>
+</footer>
+
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Mode présentation" hidden>
+  <button class="v-close" type="button" aria-label="Fermer (Échap)">✕</button>
+  <button class="v-nav v-prev" type="button" aria-label="Page précédente">‹</button>
+  <img class="v-img" alt="">
+  <button class="v-nav v-next" type="button" aria-label="Page suivante">›</button>
+  <div class="v-bar"><span class="v-title"></span><span class="v-count"></span></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="/app.js" defer></script>
+</body>
+</html>
